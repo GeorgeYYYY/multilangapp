@@ -1,0 +1,26 @@
+# Traefik static configuration
+api:
+  dashboard: true
+  insecure: true
+
+entryPoints:
+  web:
+    address: ":80"
+  websecure:
+    address: ":443"
+  postgres:
+    address: ":5432"
+
+providers:
+  docker:
+    exposedByDefault: false
+    network: app-network
+  file:
+    directory: /configuration
+    watch: true
+
+# Enable TLS with certificates from /configuration
+tls:
+  options:
+    default:
+      minVersion: "VersionTLS12"

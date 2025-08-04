@@ -1,0 +1,16 @@
+# TLS certificate configuration
+# This file will be loaded by Traefik when certificates are present
+# Place your SSL certificates in the ssl/ directory:
+# - server.crt (your SSL certificate)
+# - server.key (your SSL private key)
+
+# Uncomment the following lines once you've placed your certificates:
+tls:
+  stores:
+    default:
+      defaultCertificate:
+        certFile: /configuration/ssl/server.crt
+        keyFile: /configuration/ssl/server.key
+
+# For now, Traefik will generate its own self-signed certificate automatically
+# when no certificate is configured
